@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea 4 · Herbario de confianza — Desarrollo de empaque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eceae6; --ink:#1d1d1f; --muted:#5f5f63; --card:#ffffff; --line:#d8d5ce; --accent:#7A2E2B;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17181a; --ink:#eeeeee; --muted:#a4a4a8; --card:#222427; --line:#34373b; --accent:#d9a19e; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px}
+  header h1{margin:0 0 6px;font-size:1.5rem;font-weight:600}
+  header p{margin:0;color:var(--muted);max-width:80ch;font-size:.95rem}
+  nav{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 0;font-size:.85rem}
+  nav a{color:var(--accent)}
+  h2{font-size:1.15rem;margin:34px 0 4px;font-weight:600}
+  .sub{margin:0 0 14px;color:var(--muted);font-size:.88rem;max-width:80ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:.85rem}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{font:inherit;border:0;background:transparent;color:var(--ink);padding:5px 14px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  :root:not([data-x]) .seg button{}
+  .faces{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;align-items:flex-start}
+  .face{flex:0 0 auto;text-align:center}
+  .face svg{display:block;height:560px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+  .face figcaption{font-size:.78rem;color:var(--muted);margin-top:8px}
+  .face figcaption b{color:var(--ink)}
+  .stage{background:var(--bg);border-radius:10px;padding:16px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+  .stage figure{margin:0;text-align:center}
+  .stage svg{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+  .stage figcaption{font-size:.78rem;color:var(--muted);margin-top:8px}
+  .two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  table{border-collapse:collapse;width:100%;font-size:.84rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{font-weight:600}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);vertical-align:-2px;margin-right:6px}
+  .ratio{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px}
+  .ratio span{display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;white-space:nowrap}
+  .spec p{margin:0 0 8px}
+  .spec .big{font-size:1.9rem;line-height:1.15}
+  .note{font-size:.8rem;color:var(--muted)}
+  ul.clean{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+  ul.clean li{margin:3px 0}
+  footer{padding:24px 0 44px;color:var(--muted);font-size:.8rem}
+  .tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Línea 4 · Tradicional / Herbario de confianza</h1>
+  <p>Desarrollo de la línea seleccionada: caja plegadiza con tubo de 100 g. Marcador de posición de marca: <em>CALENDERM</em>. Esquemático, no es arte final. Dimensiones supuestas (caja 38 × 38 × 152 mm, tubo Ø35 mm) por confirmar con el proveedor.</p>
+  <nav>
+    <a href="#caja">Caja (4 caras)</a><a href="#tapas">Tapa y fondo</a><a href="#tubo">Tubo</a>
+    <a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#prod">Producción</a><a href="#decisiones">Decisiones</a>
+  </nav>
+</header>
+
+<h2 id="caja">1 · Caja plegadiza: desarrollo de las 4 caras</h2>
+<p class="sub">Orden de lectura al girar la caja: frente → lateral derecho → posterior → lateral izquierdo. Las proporciones son reales (38 × 152 mm por cara).</p>
+<div class="card">
+  <div class="toolbar">
+    <span>Nivel de ornamento:</span>
+    <span class="seg" role="group" aria-label="Nivel de ornamento">
+      <button id="bSobrio" aria-pressed="true" type="button">Sobrio (recomendado)</button>
+      <button id="bCompleto" aria-pressed="false" type="button">Completo</button>
+    </span>
+    <span class="note">«Completo» agrega doble filete, flores de remate, anillos punteados y trama de grabado.</span>
+  </div>
+  <div class="faces" id="faces"></div>
+</div>
+
+<h2 id="tapas">2 · Tapa y fondo</h2>
+<p class="sub">La tapa lleva marca y patrón floral; el fondo concentra lote y vencimiento (zona lisa para inkjet o gofrado).</p>
+<div class="card"><div class="stage" id="caps"></div></div>
+
+<h2 id="tubo">3 · Tubo de 100 g</h2>
+<p class="sub">Marfil mate, tapón burdeos. Medallón impreso en 2 tintas; el texto regulatorio va en el reverso del tubo, junto a la soldadura.</p>
+<div class="card"><div class="stage" id="tube"></div></div>
+
+<h2 id="color">4 · Paleta, roles y contraste</h2>
+<div class="two">
+  <div class="card">
+    <div class="note">Proporción sugerida de color en la caja</div>
+    <div class="ratio" aria-label="Proporción de color">
+      <span style="flex:58;background:#F4E8CF;color:#3A2A1E">Crema 58 %</span>
+      <span style="flex:16;background:#FBF5E6;color:#3A2A1E">Hueso 16 %</span>
+      <span style="flex:14;background:#7A2E2B">Burdeos 14 %</span>
+      <span style="flex:7;background:#D98A1B">Cal. 7 %</span>
+      <span style="flex:5;background:#3A2A1E">Tinta 5 %</span>
+    </div>
+    <p class="note">El burdeos es la voz de marca; la caléndula es destello (flor, orla), no color de texto.</p>
+  </div>
+  <div class="card tw">
+    <table>
+      <thead><tr><th>Par</th><th>Contraste*</th><th>Uso permitido</th></tr></thead>
+      <tbody>
+        <tr><td><i class="sw" style="background:#3A2A1E"></i>Tinta / crema</td><td>11,3 : 1</td><td>Cuerpo de texto, datos</td></tr>
+        <tr><td><i class="sw" style="background:#7A2E2B"></i>Burdeos / crema</td><td>7,7 : 1</td><td>Nombre, títulos, marco</td></tr>
+        <tr><td><i class="sw" style="background:#6B5442"></i>Siena / crema</td><td>5,8 : 1</td><td>Legales ≥ 6 pt</td></tr>
+        <tr><td><i class="sw" style="background:#A63A2B"></i>Rojo teja / crema</td><td>5,3 : 1</td><td>Solo advertencias</td></tr>
+        <tr><td><i class="sw" style="background:#FBF5E6"></i>Hueso / burdeos</td><td>8,6 : 1</td><td>Texto en cinta y sello</td></tr>
+        <tr><td><i class="sw" style="background:#D98A1B"></i>Caléndula / crema</td><td><b>2,3 : 1</b></td><td><b>Solo decorativo, nunca texto</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">*Calculado con la fórmula WCAG sobre los HEX; el color impreso sobre papel verjurado variará, verificar con prueba física.</p>
+  </div>
+</div>
+
+<h2 id="tipo">5 · Sistema tipográfico</h2>
+<div class="two">
+  <div class="card spec">
+    <p class="big" style="font-family:'DM Serif Display',serif;color:#7A2E2B">Calenderm</p>
+    <p class="note"><b>DM Serif Display</b> · nombre. Cuerpo 18 pt en frente de caja; solo burdeos. Licencia OFL (libre para uso comercial).</p>
+    <p style="font-family:'Libre Baskerville',serif;letter-spacing:.12em;font-size:.95rem;color:#7A2E2B">EMULSIÓN CICATRIZANTE</p>
+    <p class="note"><b>Libre Baskerville</b> Regular, versalitas, tracking +100. 7–8 pt, en cinta (hueso sobre burdeos).</p>
+    <p style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem">con extracto de caléndula</p>
+    <p class="note"><b>Libre Baskerville Italic</b> · activo. 7,5–8 pt.</p>
+  </div>
+  <div class="card spec">
+    <p style="font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;color:#7A2E2B">100 g</p>
+    <p class="note"><b>Libre Baskerville Bold</b> · contenido neto. Cifras de ≥ 3,8 mm de alto en el tercio inferior del frente, paralelas a la base (verificar mínimo legal local).</p>
+    <p style="font-family:'Libre Baskerville',serif;font-size:.78rem;line-height:1.5">Aplicar una capa fina sobre la piel limpia y seca, una o dos veces al día.</p>
+    <p class="note"><b>Libre Baskerville Regular 6–7 pt</b>, interlineado 130 %. Sin fuentes caligráficas en texto funcional.</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem">Calendula officinalis L. · Asteraceae</p>
+    <p class="note"><b>Cormorant Garamond Italic</b> · nombre botánico y notas de herbario (solo ornamento informativo).</p>
+  </div>
+</div>
+
+<h2 id="prod">6 · Especificación de producción (propuesta)</h2>
+<div class="card tw">
+<table>
+  <thead><tr><th>Elemento</th><th>Propuesta</th><th>Observación</th></tr></thead>
+  <tbody>
+    <tr><td>Caja</td><td>Plegadiza lineal 38 × 38 × 152 mm, cierre tuck-end</td><td>Medidas supuestas; confirmar con tubo real + holgura 1–1,5 mm</td></tr>
+    <tr><td>Sustrato</td><td>Cartulina verjurada crema 300–350 g/m²</td><td>Con cartulina ya crema se ahorra una tinta plana de fondo</td></tr>
+    <tr><td>Tintas</td><td>Burdeos (plana), caléndula (plana), tinta marrón (negro cálido)</td><td>Equivalente Pantone por definir con muestra física</td></tr>
+    <tr><td>Hot stamping</td><td>1 pasada: nombre y filete exterior (burdeos oscuro o cobre)</td><td>Opcional; es el mayor costo de la línea</td></tr>
+    <tr><td>Gofrado</td><td>Medallón central (relieve ciego)</td><td>Cuidar registro con el hot stamping</td></tr>
+    <tr><td>Barniz</td><td>Mate general; reserva sin barniz en zona de lote</td><td>Proteger de humedad del baño</td></tr>
+    <tr><td>Código de barras</td><td>Rotado 90° en la posterior, a lo largo de la caja</td><td>EAN-13 al 80 % mide ≈ 30 mm de ancho: no cabe horizontal en un panel de 38 mm con marco</td></tr>
+    <tr><td>Tubo</td><td>Ø35 mm, laminado o PE, marfil mate, tapón burdeos</td><td>Impresión offset o flexo en 2–3 tintas</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="decisiones">7 · Decisiones tomadas y pendientes</h2>
+<div class="two">
+  <div class="card">
+    <b>Propuesta aplicada en este desarrollo</b>
+    <ul class="clean">
+      <li><b>Ornamento sobrio por defecto</b>: con 38 mm de ancho, el exceso de orla compite con «100 g».</li>
+      <li>Se retiró la frase «Fórmula de confianza» del frente (exige sustento); queda el nombre botánico, que es un dato verificable.</li>
+      <li>«Emulsión cicatrizante» en dos líneas dentro de la cinta para ganar tamaño de letra.</li>
+      <li>«100 g» en sello oval, en el tercio inferior.</li>
+      <li>Hot stamping limitado a nombre + filete exterior.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>Pendientes de confirmar</b>
+    <ul class="clean">
+      <li>Dimensiones reales del tubo y de la caja (troquel).</li>
+      <li>Nombre comercial definitivo (verificar disponibilidad de marca).</li>
+      <li>Categoría regulatoria y redacción permitida de «cicatrizante», «uso externo» y precauciones.</li>
+      <li>Mínimos legales de altura de contenido neto e ingredientes en el país de venta.</li>
+      <li>Presupuesto: hot stamping y gofrado sí/no.</li>
+      <li>Nombre de titular, fabricante y número de registro.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>Maquetas esquemáticas exploratorias. Los textos de modo de uso, precauciones, composición e ingredientes son marcadores de posición a validar con asuntos regulatorios. Tipografías desde Google Fonts; sin conexión se usan equivalentes del sistema.</footer>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function T(p,x,y,s,a){const t=el('text',Object.assign({x:x,y:y},a||{}),p);t.textContent=s;return t}
+function lines(p,x,y,arr,size,lh,a){arr.forEach((l,i)=>T(p,x,y+i*lh,l,Object.assign({'font-size':size},a||{})))}
+
+const C={bg:'#F4E8CF',hueso:'#FBF5E6',cal:'#D98A1B',bur:'#7A2E2B',ink:'#3A2A1E',sec:'#6B5442',red:'#A63A2B'};
+const DISP="'DM Serif Display',serif", BODY="'Libre Baskerville',serif", ITAL="'Cormorant Garamond',serif";
+// Unidades: 1 unidad = 0,1 mm. Cara = 380 x 1520 (38 x 152 mm)
+const W=380,H=1520;
+
+function petals(g,n,len,w,off,fill,stroke,sw,rot0){
+  for(let i=0;i<n;i++){
+    el('ellipse',{cx:0,cy:-off,rx:w,ry:len,fill:fill,stroke:stroke||'none','stroke-width':sw||0,transform:`rotate(${rot0+i*360/n})`},g);
+  }
+}
+// Caléndula de grabado con radio total R
+function flower(p,cx,cy,R,mono){
+  const k=R/56, g=el('g',{transform:`translate(${cx} ${cy})`},p);
+  const f1=mono?C.hueso:'#D98A1B', f2=mono?C.hueso:'#E7A63A', f3=mono?C.hueso:'#F2C26B';
+  petals(g,16,30*k,5*k,26*k,f1,C.bur,.7*k,0);
+  petals(g,16,20*k,4*k,17*k,f2,C.bur,.5*k,11);
+  petals(g,10,10*k,3*k,8*k,f3,C.bur,.4*k,0);
+  el('circle',{r:5*k,fill:C.bur},g);
+  return g;
+}
+function orn(p){const g=el('g',{class:'orn'},p);return g}
+function frame(p){
+  el('rect',{x:16,y:16,width:W-32,height:H-32,fill:'none',stroke:C.bur,'stroke-width':5},p);
+  const o=orn(p);
+  el('rect',{x:26,y:26,width:W-52,height:H-52,fill:'none',stroke:C.bur,'stroke-width':1.5},o);
+  [[40,40],[W-40,40],[40,H-40],[W-40,H-40]].forEach(c=>el('circle',{cx:c[0],cy:c[1],r:4,fill:C.cal},o));
+}
+function divider(p,y,withFlower){
+  const o=orn(p);
+  el('line',{x1:80,x2:160,y1:y,y2:y,stroke:C.bur,'stroke-width':1.5},o);
+  el('line',{x1:220,x2:300,y1:y,y2:y,stroke:C.bur,'stroke-width':1.5},o);
+  if(withFlower) flower(o,190,y,22); else el('circle',{cx:190,cy:y,r:5,fill:C.cal},o);
+}
+function panel(w,h,id){
+  const svg=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':id});
+  el('rect',{width:w,height:h,fill:C.bg},svg);
+  return svg;
+}
+
+/* ---------- FRENTE ---------- */
+function front(){
+  const s=panel(W,H,'Frente de la caja');frame(s);
+  const o=orn(s); flower(o,190,92,24);
+  el('line',{x1:70,x2:145,y1:92,y2:92,stroke:C.bur,'stroke-width':1.5},o);
+  el('line',{x1:235,x2:310,y1:92,y2:92,stroke:C.bur,'stroke-width':1.5},o);
+  T(s,190,262,'Calenderm',{'text-anchor':'middle',fill:C.bur,'font-family':DISP,'font-size':58});
+  divider(s,312,false);
+  // medallón
+  const cx=190,cy=520;
+  el('circle',{cx:cx,cy:cy,r:145,fill:C.hueso,stroke:C.cal,'stroke-width':6},s);
+  el('circle',{cx:cx,cy:cy,r:134,fill:'none',stroke:C.cal,'stroke-width':1.5},s);
+  el('circle',{cx:cx,cy:cy,r:104,fill:'none',stroke:C.cal,'stroke-width':1.5},s);
+  const od=orn(s); el('circle',{cx:cx,cy:cy,r:97,fill:'none',stroke:C.cal,'stroke-width':1,'stroke-dasharray':'3 5'},od);
+  const defs=el('defs',{},s);
+  el('path',{id:'arcTop',d:`M ${cx-110} ${cy} A 110 110 0 0 1 ${cx+110} ${cy}`},defs);
+  el('path',{id:'arcBot',d:`M ${cx-126} ${cy} A 126 126 0 0 0 ${cx+126} ${cy}`},defs);
+  const t1=el('text',{'font-family':BODY,'font-size':17,'letter-spacing':4,fill:C.bur,'text-anchor':'middle'},s);
+  const tp1=el('textPath',{href:'#arcTop',startOffset:'50%'},t1);tp1.textContent='CALENDULA';
+  const t2=el('text',{'font-family':BODY,'font-size':17,'letter-spacing':4,fill:C.bur,'text-anchor':'middle'},s);
+  const tp2=el('textPath',{href:'#arcBot',startOffset:'50%'},t2);tp2.textContent='OFFICINALIS L.';
+  el('circle',{cx:cx-119,cy:cy,r:3.5,fill:C.bur},s);el('circle',{cx:cx+119,cy:cy,r:3.5,fill:C.bur},s);
+  flower(s,cx,cy,88);
+  // cinta
+  el('path',{d:'M40 760 H340 L326 820 L340 880 H40 L54 820 Z',fill:C.bur},s);
+  const ro=orn(s);
+  el('line',{x1:66,x2:314,y1:768,y2:768,stroke:C.hueso,'stroke-width':1},ro);
+  el('line',{x1:66,x2:314,y1:872,y2:872,stroke:C.hueso,'stroke-width':1},ro);
+  T(s,190,810,'EMULSIÓN',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':26,'letter-spacing':3});
+  T(s,190,853,'CICATRIZANTE',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':26,'letter-spacing':2.5});
+  lines(s,190,982,['con extracto','de caléndula'],28,42,{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-style':'italic'});
+  divider(s,1086,true);
+  T(s,190,1160,'USO EXTERNO',{'text-anchor':'middle',fill:C.red,'font-family':BODY,'font-size':18,'letter-spacing':5});
+  T(s,190,1262,'CONTENIDO NETO',{'text-anchor':'middle',fill:C.sec,'font-family':BODY,'font-size':15,'letter-spacing':4});
+  el('ellipse',{cx:190,cy:1340,rx:110,ry:62,fill:C.hueso,stroke:C.bur,'stroke-width':5},s);
+  const so=orn(s);el('ellipse',{cx:190,cy:1340,rx:101,ry:53,fill:'none',stroke:C.bur,'stroke-width':1.5},so);
+  T(s,190,1361,'100 g',{'text-anchor':'middle',fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':56});
+  // trama de grabado (emulsión)
+  const hg=orn(s);
+  for(let i=0;i<5;i++){
+    const y=1425+i*12;let d=`M60 ${y}`;
+    for(let x=60;x<=320;x+=20) d+=` q10 -6 20 0`;
+    el('path',{d:d,fill:'none',stroke:C.cal,'stroke-width':1.5,opacity:.65},hg);
+  }
+  return s;
+}
+
+/* ---------- LATERAL IZQ: modo de uso ---------- */
+function sideLeft(){
+  const s=panel(W,H,'Lateral izquierdo');frame(s);
+  T(s,56,150,'Rp/',{fill:C.bur,'font-family':DISP,'font-size':76});
+  T(s,56,214,'MODO DE USO',{fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':21,'letter-spacing':4});
+  el('line',{x1:56,x2:324,y1:236,y2:236,stroke:C.bur,'stroke-width':1.5},s);
+  lines(s,56,290,['Aplicar una capa fina','sobre la piel limpia y','seca, una o dos veces','al día, con suave','masaje.','','Uso externo.'],21,31,{fill:C.ink,'font-family':BODY});
+  T(s,56,530,'[Texto a validar]',{fill:C.sec,'font-family':ITAL,'font-style':'italic','font-size':22});
+  T(s,56,640,'PRECAUCIONES',{fill:C.red,'font-family':BODY,'font-weight':700,'font-size':21,'letter-spacing':4});
+  el('line',{x1:56,x2:324,y1:662,y2:662,stroke:C.red,'stroke-width':1.5},s);
+  lines(s,56,712,['No aplicar sobre heridas','profundas o infectadas.','Suspender ante irritación.','Evitar ojos y mucosas.','Mantener fuera del','alcance de los niños.'],20,30,{fill:C.ink,'font-family':BODY});
+  T(s,56,960,'[Texto a validar]',{fill:C.sec,'font-family':ITAL,'font-style':'italic','font-size':22});
+  lines(s,56,1100,['Conservar en lugar fresco','y seco, protegido de la luz.'],19,28,{fill:C.sec,'font-family':BODY});
+  divider(s,1300,true);
+  T(s,190,1400,'100 g',{'text-anchor':'middle',fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':40});
+  return s;
+}
+
+/* ---------- LATERAL DER: composición + botánica ---------- */
+function sideRight(){
+  const s=panel(W,H,'Lateral derecho');frame(s);
+  T(s,56,150,'COMPOSICIÓN',{fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':21,'letter-spacing':4});
+  el('line',{x1:56,x2:324,y1:172,y2:172,stroke:C.bur,'stroke-width':1.5},s);
+  lines(s,56,226,['Cada 100 g contiene:','Extracto de caléndula','____ g','Excipientes c.s.p.'],21,31,{fill:C.ink,'font-family':BODY});
+  T(s,56,372,'[Por completar]',{fill:C.sec,'font-family':ITAL,'font-style':'italic','font-size':22});
+  // botánica
+  const bx=190;
+  el('path',{d:`M${bx} 1190 C ${bx+14} 1020 ${bx-14} 860 ${bx} 650`,fill:'none',stroke:C.bur,'stroke-width':4},s);
+  const leaves=[[1090,-1,95,-35],[1000,1,95,-35],[910,-1,80,-40],[830,1,80,-40],[750,-1,60,-45],[700,1,55,-45]];
+  leaves.forEach(l=>{
+    const y=l[0],d=l[1],len=l[2],ang=l[3];
+    const g=el('g',{transform:`translate(${bx} ${y}) scale(${d} 1) rotate(${ang})`},s);
+    el('path',{d:`M0 0 C ${len*.3} -${len*.28} ${len*.8} -${len*.25} ${len} 0 C ${len*.8} ${len*.22} ${len*.3} ${len*.2} 0 0 Z`,fill:C.hueso,stroke:C.bur,'stroke-width':1.8},g);
+    el('line',{x1:0,y1:0,x2:len*.9,y2:-2,stroke:C.bur,'stroke-width':1.2},g);
+  });
+  flower(s,bx,540,98);
+  T(s,190,1300,'Calendula officinalis L.',{'text-anchor':'middle',fill:C.ink,'font-family':ITAL,'font-style':'italic','font-size':30});
+  T(s,190,1340,'Asteraceae',{'text-anchor':'middle',fill:C.sec,'font-family':ITAL,'font-size':24,'letter-spacing':2});
+  divider(s,1410,false);
+  return s;
+}
+
+/* ---------- POSTERIOR ---------- */
+function barcode(p,w,h){
+  // barras pseudo-aleatorias deterministas (marcador, no es un EAN válido)
+  let x=0,seed=7,i=0;
+  while(x<w){
+    seed=(seed*31+11)%97;
+    const bw=1+seed%4;
+    if(i%2===0) el('rect',{x:x,y:0,width:bw*1.6,height:h,fill:C.ink},p);
+    x+=bw*1.6;i++;
+  }
+}
+function back(){
+  const s=panel(W,H,'Posterior de la caja');frame(s);
+  T(s,56,150,'INGREDIENTES',{fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':21,'letter-spacing':4});
+  el('line',{x1:56,x2:324,y1:172,y2:172,stroke:C.bur,'stroke-width':1.5},s);
+  lines(s,56,222,['Aqua, Calendula','officinalis flower','extract, [completar','según la fórmula','final].'],19,28,{fill:C.ink,'font-family':BODY});
+  // bloque regulatorio
+  el('rect',{x:46,y:420,width:288,height:330,fill:C.hueso,stroke:C.sec,'stroke-width':1.2},s);
+  lines(s,62,462,['Reg. sanitario / Notif.:','______________','Titular:','______________','Fabricado por:','______________','País de origen:'],18,40,{fill:C.sec,'font-family':BODY});
+  T(s,56,820,'Lote y vencimiento:',{fill:C.sec,'font-family':BODY,'font-size':18});
+  T(s,56,848,'ver fondo de la caja',{fill:C.sec,'font-family':BODY,'font-style':'italic','font-size':18});
+  T(s,56,930,'PAO: ___ M     ℮ 100 g',{fill:C.ink,'font-family':BODY,'font-size':19});
+  // código de barras rotado 90°
+  el('rect',{x:70,y:1010,width:240,height:410,fill:C.hueso,stroke:C.sec,'stroke-width':1},s);
+  const g=el('g',{transform:'translate(100 1390) rotate(-90)'},s);
+  barcode(g,330,150);
+  T(g,165,185,'7 700000 000000',{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-size':19,'letter-spacing':2});
+  return s;
+}
+
+/* ---------- TAPA y FONDO ---------- */
+function lid(){
+  const s=panel(380,380,'Tapa de la caja');
+  el('rect',{x:16,y:16,width:348,height:348,fill:'none',stroke:C.bur,'stroke-width':5},s);
+  const o=orn(s);el('rect',{x:26,y:26,width:328,height:328,fill:'none',stroke:C.bur,'stroke-width':1.5},o);
+  [[70,70],[310,70],[70,310],[310,310]].forEach(c=>flower(s,c[0],c[1],34));
+  [[190,62],[190,318],[62,190],[318,190]].forEach(c=>el('circle',{cx:c[0],cy:c[1],r:5,fill:C.cal},s));
+  T(s,190,208,'Calenderm',{'text-anchor':'middle',fill:C.bur,'font-family':DISP,'font-size':54});
+  T(s,190,248,'EMULSIÓN CICATRIZANTE',{'text-anchor':'middle',fill:C.sec,'font-family':BODY,'font-size':14,'letter-spacing':3});
+  return s;
+}
+function base(){
+  const s=panel(380,380,'Fondo de la caja');
+  el('rect',{x:16,y:16,width:348,height:348,fill:'none',stroke:C.bur,'stroke-width':5},s);
+  el('rect',{x:70,y:100,width:240,height:180,fill:C.hueso,stroke:C.sec,'stroke-width':1.2,'stroke-dasharray':'6 4'},s);
+  T(s,92,160,'LOTE:',{fill:C.sec,'font-family':BODY,'font-size':22,'letter-spacing':3});
+  el('line',{x1:170,x2:290,y1:160,y2:160,stroke:C.sec,'stroke-width':1},s);
+  T(s,92,230,'VENC.:',{fill:C.sec,'font-family':BODY,'font-size':22,'letter-spacing':3});
+  el('line',{x1:170,x2:290,y1:230,y2:230,stroke:C.sec,'stroke-width':1},s);
+  T(s,190,326,'Zona lisa, sin barniz (inkjet / gofrado)',{'text-anchor':'middle',fill:C.sec,'font-family':ITAL,'font-style':'italic','font-size':20});
+  return s;
+}
+
+/* ---------- TUBO ---------- */
+function tube(){
+  const w=420,h=1720;
+  const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':'Tubo de 100 g'});
+  const d=el('defs',{},s);
+  const gr=el('linearGradient',{id:'tg',x1:0,x2:1,y1:0,y2:0},d);
+  [['0','#000','.16'],['.18','#000','0'],['.38','#fff','.35'],['.55','#fff','0'],['.85','#000','0'],['1','#000','.18']].forEach(a=>el('stop',{offset:a[0],'stop-color':a[1],'stop-opacity':a[2]},gr));
+  const x0=35,x1=385,cx=210;
+  // tapón
+  el('rect',{x:cx-105,y:20,width:210,height:150,rx:10,fill:C.bur},s);
+  for(let i=0;i<9;i++) el('line',{x1:cx-90+i*22.5,x2:cx-90+i*22.5,y1:34,y2:156,stroke:'#5b211f','stroke-width':2},s);
+  // hombro + cuerpo
+  el('path',{d:`M${cx-105} 170 H${cx+105} L${x1} 260 V1560 H${x0} V260 Z`,fill:C.hueso,stroke:'#cdbf9f','stroke-width':2},s);
+  // cierre soldado
+  el('rect',{x:x0,y:1560,width:x1-x0,height:90,fill:'#EFE4C8',stroke:'#cdbf9f','stroke-width':2},s);
+  for(let i=0;i<8;i++) el('line',{x1:x0,x2:x1,y1:1574+i*9.5,y2:1574+i*9.5,stroke:'#cdbf9f','stroke-width':1.5},s);
+  // arte
+  el('rect',{x:x0,y:300,width:x1-x0,height:5,fill:C.bur},s);
+  T(s,cx,430,'Calenderm',{'text-anchor':'middle',fill:C.bur,'font-family':DISP,'font-size':66});
+  el('circle',{cx:cx,cy:690,r:132,fill:C.bg,stroke:C.cal,'stroke-width':6},s);
+  el('circle',{cx:cx,cy:690,r:122,fill:'none',stroke:C.cal,'stroke-width':1.5},s);
+  flower(s,cx,690,100);
+  el('path',{d:`M${x0+10} 900 H${x1-10} L${x1-24} 962 L${x1-10} 1024 H${x0+10} L${x0+24} 962 Z`,fill:C.bur},s);
+  T(s,cx,950,'EMULSIÓN',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':30,'letter-spacing':3});
+  T(s,cx,997,'CICATRIZANTE',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':30,'letter-spacing':2.5});
+  lines(s,cx,1100,['con extracto','de caléndula'],32,46,{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-style':'italic'});
+  el('ellipse',{cx:cx,cy:1330,rx:112,ry:60,fill:C.bg,stroke:C.bur,'stroke-width':5},s);
+  T(s,cx,1350,'100 g',{'text-anchor':'middle',fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':58});
+  T(s,cx,1480,'USO EXTERNO',{'text-anchor':'middle',fill:C.red,'font-family':BODY,'font-size':20,'letter-spacing':5});
+  el('rect',{x:x0,y:1520,width:x1-x0,height:5,fill:C.bur},s);
+  // brillo/volumen
+  el('path',{d:`M${cx-105} 170 H${cx+105} L${x1} 260 V1560 H${x0} V260 Z`,fill:'url(#tg)'},s);
+  return s;
+}
+
+/* ---------- Montaje ---------- */
+const facesEl=document.getElementById('faces');
+[['Frente','Frente · nivel 1–4',front()],['Lateral derecho','Composición + botánica',sideRight()],['Posterior','Ingredientes, regulatorio, código',back()],['Lateral izquierdo','Modo de uso y precauciones',sideLeft()]]
+.forEach(f=>{const fig=document.createElement('figure');fig.className='face';fig.style.margin=0;fig.appendChild(f[2]);
+  const c=document.createElement('figcaption');c.innerHTML='<b>'+f[0]+'</b><br>'+f[1];fig.appendChild(c);facesEl.appendChild(fig);});
+
+const capsEl=document.getElementById('caps');
+[['Tapa',lid()],['Fondo',base()]].forEach(f=>{f[1].style.width='220px';f[1].style.height='220px';
+  const fig=document.createElement('figure');fig.appendChild(f[1]);const c=document.createElement('figcaption');c.textContent=f[0]+' · 38 × 38 mm';fig.appendChild(c);capsEl.appendChild(fig);});
+
+const tubeEl=document.getElementById('tube');
+(function(){const t=tube();t.style.height='560px';t.style.width='auto';
+  const fig=document.createElement('figure');fig.appendChild(t);const c=document.createElement('figcaption');c.innerHTML='Tubo · Ø35 × ~165 mm (con tapón)';fig.appendChild(c);tubeEl.appendChild(fig);
+  const fig2=document.createElement('figure');fig2.style.maxWidth='300px';fig2.style.textAlign='left';
+  fig2.innerHTML='<div style="font-size:.84rem;color:var(--muted);line-height:1.55"><b style="color:var(--ink)">Notas del tubo</b><ul class="clean"><li>Tubo y caja comparten medallón y burdeos para unidad de marca.</li><li>Sobre el fondo marfil, el medallón se invierte a crema para separarlo de la lámina.</li><li>Reverso: ingredientes, regulatorio y lote junto a la soldadura longitudinal.</li><li>Tapón burdeos con estrías; alternativa ámbar <code>#D98A1B</code>.</li></ul></div>';
+  tubeEl.appendChild(fig2);})();
+
+/* ---------- Conmutador de ornamento ---------- */
+const bS=document.getElementById('bSobrio'),bC=document.getElementById('bCompleto');
+function setOrn(full){
+  document.querySelectorAll('.orn').forEach(n=>n.style.display=full?'':'none');
+  bS.setAttribute('aria-pressed',String(!full));bC.setAttribute('aria-pressed',String(full));
+}
+bS.onclick=()=>setOrn(false);bC.onclick=()=>setOrn(true);
+setOrn(false);
+</script>
+</body>
+</html>
