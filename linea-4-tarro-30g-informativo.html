@@ -37,7 +37,7 @@
 <div class="wrap">
 <header>
   <h1>Línea 4 · Herbario de confianza — Tarro bajo 30 g, etiqueta informativa</h1>
-  <p>Variante del <a href="linea-4-frasco-30g-bajo.html">tarro bajo de 30 g</a> con una <b>etiqueta envolvente que concentra toda la información</b> (composición, uso, posología, advertencias, registro, conservación, elaborador, código y lote), siguiendo el formato de un tarro de referencia: paneles de «pergamino» sobre un fondo botánico, grabado de la planta y código de barras vertical. Es un ejercicio de diseño: el texto es el mismo de la referencia, pero el elaborador, el registro sanitario, la web y el código son marcadores. Medidas supuestas: Ø60 mm, cuerpo 30 mm, tapa 13 mm, etiqueta 188 × 26 mm.</p>
+  <p>Variante del <a href="linea-4-frasco-30g-bajo.html">tarro bajo de 30 g</a> con una <b>etiqueta envolvente que concentra toda la información</b> (composición, uso, posología, advertencias, registro, conservación, elaborador, código y lote), siguiendo el formato de un tarro de referencia: paneles de «pergamino» sobre un fondo botánico, grabado de la planta y código de barras vertical. Es un ejercicio de diseño: el texto es el mismo de la referencia, pero el elaborador, el registro sanitario, la web y el código son marcadores. Medidas: Ø40 mm, zona rotulable de 25 mm de alto, tapa ≈ 13 mm (supuesta), etiqueta 126 × 24 mm.</p>
 </header>
 
 <h2>1 · Tarro terminado: tres vistas</h2>
@@ -47,7 +47,7 @@
 <h2>2 · Tapa y fondo</h2>
 <div class="card"><div class="stage" id="caps"></div></div>
 
-<h2>3 · Etiqueta desarrollada (188 × 26 mm)</h2>
+<h2>3 · Etiqueta desarrollada (126 × 24 mm)</h2>
 <p class="sub">Orden de izquierda a derecha: ficha técnica · frente · conservación y elaborador · código de barras. Línea punteada = pliegue visual. El extremo derecho se une con el izquierdo.</p>
 <div class="card flat" id="flat"></div>
 
@@ -69,9 +69,9 @@
     <ul>
       <li>Redacción de «uso terapéutico», posología y advertencias, y la categoría «Venta libre»: confirmar con asuntos regulatorios.</li>
       <li>Titular, elaborador, dirección, web y número de registro sanitario: marcadores, no se copiaron los de la referencia.</li>
-      <li>Texto a ≈ 4 pt: legible solo con prueba de impresión; si el regulador exige más, ampliar la etiqueta o usar un libreto.</li>
+      <li><b>Texto a ≈ 2,7 pt</b>: es ilegible para la mayoría de lectores y probablemente no cumple los mínimos regulatorios (referencia ≥ 4–5 pt). Con 126 × 24 mm no cabe toda la información: conviene dejar en el tarro marca, activo, contenido y registro, y pasar el resto a la caja o a un libreto.</li>
       <li>«Cada 100 g contiene…» se mantuvo como en la referencia; revisar si debe expresarse por 30 g.</li>
-      <li>El código de barras mide ≈ 20 mm de largo (≈ 70 % del EAN-13): verificar lectura.</li>
+      <li>El código de barras mide ≈ 18 mm de largo (≈ 57 % del EAN-13): no es fiable para escáner. Es preferible imprimirlo en la caja.</li>
       <li>Los tres sellos redondos son decorativos; no incluyen afirmaciones.</li>
     </ul>
   </div>
@@ -112,21 +112,19 @@ function deckle(p,x,y,w,h,amp,seed){
   for(let yy=y+h;yy>=y;yy-=st)pts.push([x+(rnd()-.5)*amp*2,yy]);
   el('path',{d:'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')+'Z',fill:C.hueso,stroke:C.sec,'stroke-width':1.2},p)}
 
-const LW=1880,LH=260;
+const LW=1260,LH=240;
 function backdrop(p){
   el('rect',{width:LW,height:LH,fill:C.bg},p);
-  // patrón botánico tenue
-  for(let i=0;i<22;i++){
+  for(let i=0;i<15;i++){
     const x=20+i*88,y1=14+(i%2)*10,y2=LH-14-(i%2)*10;
     flower(p,x,y1,13,.55);flower(p,x+44,y2,13,.55);
     el('ellipse',{cx:x+22,cy:y1+2,rx:12,ry:4.5,fill:C.bur,opacity:.22,transform:`rotate(${i%2?25:-25} ${x+22} ${y1+2})`},p);
     el('ellipse',{cx:x+66,cy:y2-2,rx:12,ry:4.5,fill:C.bur,opacity:.22,transform:`rotate(${i%2?-25:25} ${x+66} ${y2-2})`},p);
   }
-  // flores a lo largo de los bordes verticales entre paneles
   el('rect',{x:5,y:5,width:LW-10,height:LH-10,fill:'none',stroke:C.bur,'stroke-width':3},p);
 }
-function engraving(p,ox,oy){
-  const g=el('g',{transform:`translate(${ox} ${oy})`},p),ink={stroke:C.ink,fill:'none','stroke-width':1.1};
+function engraving(p,ox,oy,sc){
+  const g=el('g',{transform:`translate(${ox} ${oy}) scale(${sc||1})`},p),ink={stroke:C.ink,fill:'none','stroke-width':1.1};
   // raíces
   [[0,-20],[8,-8],[-8,-8],[18,2],[-18,2],[4,14]].forEach(r=>el('path',{d:`M50 128 q${r[0]} 12 ${r[0]*1.6} ${22+Math.abs(r[1])} t${r[0]*.6} 14`,...ink},g));
   el('path',{d:'M32 152 q18 -6 36 0 M26 164 q24 -8 48 0',...ink,'stroke-width':.8},g);
@@ -151,58 +149,58 @@ function badge(p,cx,cy,kind){
   if(kind===2)el('path',{d:`M${cx} ${cy-7} C ${cx+7} ${cy+1} ${cx+5} ${cy+7} ${cx} ${cy+7} C ${cx-5} ${cy+7} ${cx-7} ${cy+1} ${cx} ${cy-7} Z`,fill:C.bur},p)}
 function barcode(p,w,h){let x=0,seed=7,i=0;while(x<w){seed=(seed*31+11)%97;const bw=(1+seed%3)*1.4;if(i%2===0)el('rect',{x:x,y:0,width:bw,height:h,fill:C.ink},p);x+=bw;i++}}
 
+function wrapLines(t,n,first){const w=t.split(' '),out=[];let cur='',lim=first;for(const x of w){if((cur+' '+x).trim().length>lim&&cur){out.push(cur);cur=x;lim=n}else cur=(cur+' '+x).trim()}out.push(cur);return out}
 function panelA(p){
-  deckle(p,16,24,610,212,2.2,11);
-  engraving(p,28,34);
-  T(p,76,222,'(Calendula officinalis)',{'text-anchor':'middle','font-family':ITAL,'font-style':'italic','font-size':12,fill:C.ink});
-  const x=142,s=14.5,lh=21;let y=54;
-  rich(p,x,y,'COMPOSICIÓN:','Cada 100 g contiene: Extracto 0.2:1 de',s);y+=lh;
-  rich(p,x,y,'','Caléndula (Calendula officinalis) en alcohol del 36%',s);y+=lh;
-  rich(p,x,y,'','10 mL; Excipientes c.s.p. 100 g.',s);y+=lh;
+  deckle(p,14,22,456,196,2,11);
+  engraving(p,22,36,.82);
+  T(p,64,204,'(Calendula officinalis)',{'text-anchor':'middle','font-family':ITAL,'font-style':'italic','font-size':10,fill:C.ink});
+  const x=114,s=9.4,lh=12;let y=36;
+  wrapLines('Cada 100 g contiene: Extracto 0.2:1 de Caléndula (Calendula officinalis) en alcohol del 36% 10 mL; Excipientes c.s.p. 100 g.',66,53).forEach((l,i)=>{rich(p,x,y,i===0?'COMPOSICIÓN:':'',l,s);y+=lh});
   rich(p,x,y,'USO TERAPÉUTICO:','Antiinflamatorio y Cicatrizante.',s);y+=lh;
   rich(p,x,y,'FORMA FARMACÉUTICA:','Crema Tópica.',s);y+=lh;
   rich(p,x,y,'POSOLOGÍA:','Aplicar localmente 1 o más veces al día.',s);y+=lh;
   rich(p,x,y,'CONTRAINDICACIONES Y ADVERTENCIAS:','',s);y+=lh;
-  rich(p,x,y,'','Hipersensibilidad a alguno de los componentes de la planta. Uso Externo.',13.5);y+=lh;
+  wrapLines('Hipersensibilidad a alguno de los componentes de la planta. Uso Externo.',66,66).forEach(l=>{rich(p,x,y,'',l,s);y+=lh});
   rich(p,x,y,'REGISTRO SANITARIO:','[PFM____-______-R_]',s);
 }
 function panelFront(p){
-  const x0=650,w=560;
-  deckle(p,x0,24,w,212,2.2,23);
-  const cx=x0+104,cy=130;
-  el('circle',{cx:cx,cy:cy,r:82,fill:C.hueso,stroke:C.cal,'stroke-width':4},p);
-  el('circle',{cx:cx,cy:cy,r:74,fill:'none',stroke:C.cal,'stroke-width':1},p);
-  el('circle',{cx:cx,cy:cy,r:55,fill:'none',stroke:C.cal,'stroke-width':1},p);
-  ringText(p,cx,cy,61,'CALENDULA',true,9.5,2);ringText(p,cx,cy,69,'OFFICINALIS L.',false,9.5,2);
-  flower(p,cx,cy,48);
-  const mx=x0+360;
-  T(p,mx,92,'Calenderm',{'text-anchor':'middle',fill:C.bur,'font-family':DISP,'font-size':50});
-  el('path',{d:`M${mx-150} 108 H${mx+150} L${mx+142} 126 L${mx+150} 144 H${mx-150} L${mx-142} 126 Z`,fill:C.bur},p);
-  T(p,mx,132,'EMULSIÓN CICATRIZANTE',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':16,'letter-spacing':2.5});
-  T(p,mx-60,184,'con extracto de caléndula',{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-style':'italic','font-size':16});
-  el('ellipse',{cx:mx+110,cy:186,rx:48,ry:20,fill:C.hueso,stroke:C.bur,'stroke-width':3},p);
-  T(p,mx+110,198,'30 g',{'text-anchor':'middle',fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':30});
+  const x0=484,w=316;
+  deckle(p,x0,22,w,196,2,23);
+  const cx=x0+80,cy=120;
+  el('circle',{cx:cx,cy:cy,r:64,fill:C.hueso,stroke:C.cal,'stroke-width':3.5},p);
+  el('circle',{cx:cx,cy:cy,r:58,fill:'none',stroke:C.cal,'stroke-width':1},p);
+  el('circle',{cx:cx,cy:cy,r:43,fill:'none',stroke:C.cal,'stroke-width':1},p);
+  ringText(p,cx,cy,47,'CALENDULA',true,7.5,1.6);ringText(p,cx,cy,54,'OFFICINALIS L.',false,7.5,1.6);
+  flower(p,cx,cy,37);
+  const mx=x0+228;
+  T(p,mx,86,'Calenderm',{'text-anchor':'middle',fill:C.bur,'font-family':DISP,'font-size':31});
+  el('path',{d:`M${mx-72} 96 H${mx+72} L${mx+67} 111 L${mx+72} 126 H${mx-72} L${mx-67} 111 Z`,fill:C.bur},p);
+  T(p,mx,115,'EMULSIÓN CICATRIZANTE',{'text-anchor':'middle',fill:C.hueso,'font-family':BODY,'font-size':7.2,'letter-spacing':.6});
+  T(p,mx,148,'con extracto de caléndula',{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-style':'italic','font-size':11});
+  el('ellipse',{cx:mx,cy:177,rx:34,ry:16,fill:C.hueso,stroke:C.bur,'stroke-width':2.5},p);
+  T(p,mx,185,'30 g',{'text-anchor':'middle',fill:C.bur,'font-family':BODY,'font-weight':700,'font-size':22});
 }
 function panelB(p){
-  const x0=1236,w=466;
-  deckle(p,x0,24,w,212,2.2,37);
-  const x=x0+16,s=13.5,lh=17.2;let y=46;
-  ['Consérvese a una temperatura no mayor a 30 °C y','humedad relativa menor a 65%. Manténgase fuera','del alcance de los niños. Si los síntomas persisten','consulte a su médico. No aplicar dosis superiores a','las indicadas. Usar bajo supervisión médica durante','embarazo y lactancia.'].forEach(l=>{T(p,x,y,l,{'font-size':s,fill:C.ink,'font-family':BODY});y+=lh});
-  [0,1,2].forEach(i=>badge(p,x0+30,150+i*29,i));
-  const cx=x0+250,m={'text-anchor':'middle','font-family':BODY,fill:C.ink};
-  T(p,cx,150,'VENTA LIBRE',Object.assign({'font-size':14.5,'font-weight':700},m));
-  rich(p,cx,168,'ELABORADO POR:','[Laboratorio titular] – Colombia',13,'middle');
-  T(p,cx,185,'INDUSTRIA COLOMBIANA · www.[dominio].com',Object.assign({'font-size':12.5,'font-weight':700},m));
+  const x0=814,w=316;
+  deckle(p,x0,22,w,196,2,37);
+  const x=x0+14,s=9.4,lh=12;let y=36;
+  wrapLines('Consérvese a una temperatura no mayor a 30 °C y humedad relativa menor a 65%. Manténgase fuera del alcance de los niños. Si los síntomas persisten consulte a su médico. No aplicar dosis superiores a las indicadas. Usar bajo supervisión médica durante embarazo y lactancia.',56,56).forEach(l=>{T(p,x,y,l,{'font-size':s,fill:C.ink,'font-family':BODY});y+=lh});
+  [0,1,2].forEach(i=>badge(p,x0+22,126+i*28,i));
+  const cx=x0+178,m={'text-anchor':'middle','font-family':BODY,fill:C.ink};
+  T(p,cx,112,'VENTA LIBRE',Object.assign({'font-size':10.5,'font-weight':700},m));
+  let yy=125;
+  [['ELABORADO POR:','[Laboratorio titular] – Colombia']].forEach((l,i)=>{if(i===0)rich(p,cx,yy,l[0],l[1],9,'middle');else T(p,cx,yy,l[0],Object.assign({'font-size':9},m));yy+=11.5});
+  T(p,cx,yy+4,'INDUSTRIA COLOMBIANA · www.[dominio].com',Object.assign({'font-size':9.4,'font-weight':700},m));
   const mono="'Courier New',monospace";
-  T(p,cx,212,'LT: [______]',{'text-anchor':'middle','font-family':mono,'font-weight':700,'font-size':19,fill:C.ink});
-  T(p,cx,232,'FV: [___/____]',{'text-anchor':'middle','font-family':mono,'font-weight':700,'font-size':19,fill:C.ink});
+  T(p,cx,190,'LT: [______]',{'text-anchor':'middle','font-family':mono,'font-weight':700,'font-size':13,fill:C.ink});
+  T(p,cx,207,'FV: [___/____]',{'text-anchor':'middle','font-family':mono,'font-weight':700,'font-size':13,fill:C.ink});
 }
 function panelCode(p){
-  const x0=1718;
-  el('rect',{x:x0,y:20,width:140,height:220,fill:'#fff',stroke:C.sec,'stroke-width':1},p);
-  const g=el('g',{transform:`translate(${x0+18} 222) rotate(-90)`},p);
-  barcode(g,196,96);
-  const t=T(g,98,118,'7 700000 000000',{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-size':14,'letter-spacing':1.6});
+  const x0=1144;
+  el('rect',{x:x0,y:18,width:102,height:204,fill:'#fff',stroke:C.sec,'stroke-width':1},p);
+  const g=el('g',{transform:`translate(${x0+16} 206) rotate(-90)`},p);
+  barcode(g,184,52);
+  T(g,92,72,'7 700000 000000',{'text-anchor':'middle',fill:C.ink,'font-family':BODY,'font-size':11,'letter-spacing':1.2});
 }
 function label(p){
   backdrop(p);panelA(p);panelFront(p);panelB(p);panelCode(p);
@@ -210,25 +208,24 @@ function label(p){
 function flatLabel(){
   const s=el('svg',{viewBox:`0 0 ${LW} ${LH}`,role:'img','aria-label':'Etiqueta desarrollada'});
   label(s);
-  [640,1224,1710].forEach(x=>el('line',{x1:x,x2:x,y1:0,y2:LH,stroke:C.cal,'stroke-width':1.3,'stroke-dasharray':'6 6'},s));
+  [477,807,1137].forEach(x=>el('line',{x1:x,x2:x,y1:0,y2:LH,stroke:C.cal,'stroke-width':1.3,'stroke-dasharray':'6 6'},s));
   return s}
 
 function jarView(start,aria){
-  const s=el('svg',{viewBox:'0 0 760 480',width:480,role:'img','aria-label':aria});
+  const s=el('svg',{viewBox:'0 0 560 420',width:400,role:'img','aria-label':aria});
   const d=el('defs',{},s);
   const g=el('linearGradient',{id:'jg'+start,x1:0,x2:1},d);
   [['0','#000','.2'],['.2','#000','0'],['.36','#fff','.4'],['.6','#fff','0'],['.85','#000','0'],['1','#000','.22']].forEach(a=>el('stop',{offset:a[0],'stop-color':a[1],'stop-opacity':a[2]},g));
-  const cp=el('clipPath',{id:'bc'+start},d);el('rect',{x:80,y:160,width:600,height:300,rx:18},cp);
-  el('rect',{x:80,y:160,width:600,height:300,rx:18,fill:'#F7F7F5',stroke:'#d7d7d3','stroke-width':2},s);
+  const cp=el('clipPath',{id:'bc'+start},d);el('rect',{x:80,y:150,width:400,height:250,rx:14},cp);
+  el('rect',{x:80,y:150,width:400,height:250,rx:14,fill:'#F7F7F5',stroke:'#d7d7d3','stroke-width':2},s);
   const lg=el('g',{'clip-path':`url(#bc${start})`},s);
-  const inner=el('g',{transform:`translate(${80-start} 180)`},lg);
+  const inner=el('g',{transform:`translate(${80-start} 155)`},lg);
   label(inner);
-  el('rect',{x:80,y:160,width:600,height:300,rx:18,fill:`url(#jg${start})`},s);
-  // tapa a ras del cuerpo
-  el('rect',{x:80,y:20,width:600,height:145,rx:18,fill:'#FBFBF9',stroke:'#d7d7d3','stroke-width':2},s);
-  for(let i=0;i<41;i++)el('line',{x1:100+i*14.5,x2:100+i*14.5,y1:36,y2:150,stroke:'#e4e4e0','stroke-width':3},s);
-  el('rect',{x:80,y:156,width:600,height:5,fill:'#cfcfca'},s);
-  el('rect',{x:80,y:20,width:600,height:145,rx:18,fill:`url(#jg${start})`},s);
+  el('rect',{x:80,y:150,width:400,height:250,rx:14,fill:`url(#jg${start})`},s);
+  el('rect',{x:80,y:20,width:400,height:135,rx:14,fill:'#FBFBF9',stroke:'#d7d7d3','stroke-width':2},s);
+  for(let i=0;i<26;i++)el('line',{x1:96+i*13.8,x2:96+i*13.8,y1:34,y2:140,stroke:'#e4e4e0','stroke-width':3},s);
+  el('rect',{x:80,y:146,width:400,height:5,fill:'#cfcfca'},s);
+  el('rect',{x:80,y:20,width:400,height:135,rx:14,fill:`url(#jg${start})`},s);
   return s}
 function lidTop(){
   const s=el('svg',{viewBox:'0 0 640 640',width:260,role:'img','aria-label':'Tapa vista superior'});
@@ -248,9 +245,9 @@ function jarBase(){
   return s}
 function add(parent,node,cap){const f=document.createElement('figure');f.appendChild(node);const c=document.createElement('figcaption');c.textContent=cap;f.appendChild(c);parent.appendChild(f)}
 const jars=document.getElementById('jars');
-add(jars,jarView(8,'Vista ficha técnica'),'1 · Ficha técnica y grabado');
-add(jars,jarView(640,'Vista frente'),'2 · Frente');
-add(jars,jarView(1250,'Vista conservación y código'),'3 · Conservación, lote y código');
+add(jars,jarView(4,'Vista ficha técnica'),'1 · Ficha técnica y grabado');
+add(jars,jarView(442,'Vista frente'),'2 · Frente');
+add(jars,jarView(840,'Vista conservación y código'),'3 · Conservación, lote y código');
 const caps=document.getElementById('caps');
 add(caps,lidTop(),'Tapa · hot stamping burdeos');add(caps,jarBase(),'Fondo · PP 5 en relieve');
 document.getElementById('flat').appendChild(flatLabel());
